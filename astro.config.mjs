@@ -4,13 +4,15 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 const siteUrl = process.env.PUBLIC_SITE_URL || 'http://localhost:4321';
+const isWorkersProdBuild =
+  process.env.WORKERS_CI === '1' && process.env.WORKERS_CI_BRANCH === 'main';
 
 if (
-  process.env.CF_PAGES_BRANCH === 'main' &&
+  isWorkersProdBuild &&
   /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(siteUrl)
 ) {
   throw new Error(
-    'Production Cloudflare Pages build on main requires PUBLIC_SITE_URL to be set to the live HTTPS domain (not localhost).',
+    'Production Cloudflare Workers build on main requires PUBLIC_SITE_URL to be set to the live HTTPS domain (not localhost).',
   );
 }
 

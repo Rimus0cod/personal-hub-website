@@ -5,7 +5,28 @@ import { describe, expect, it } from 'vitest';
 const root = resolve(__dirname, '../..');
 const CLOUDFLARE_MAX_FILE_BYTES = 25 * 1024 * 1024;
 
-describe('Cloudflare Pages deployment config & CI security', () => {
+describe('Cloudflare Workers Static Assets deployment config & CI security', () => {
+  it('configures wrangler.jsonc for static-assets-only deployment without a server Worker', () => {
+    const raw = readFileSync(resolve(root, 'wrangler.jsonc'), 'utf8');
+    const config = JSON.parse(raw) as {
+      name?: string;
+      main?: string;
+      preview_urls?: boolean;
+      assets?: {
+        directory?: string;
+        html_handling?: string;
+        not_found_handling?: string;
+      };
+    };
+
+    expect(config.name).toBe('personal-hub-website');
+    expect(config.main).toBeUndefined();
+    expect(config.preview_urls).toBe(true);
+    expect(config.assets?.directory).toBe('./dist');
+    expect(config.assets?.html_handling).toBe('auto-trailing-slash');
+    expect(config.assets?.not_found_handling).toBe('404-page');
+  });
+
   it('defines mandatory security headers and caching in public/_headers', () => {
     const headers = readFileSync(resolve(root, 'public/_headers'), 'utf8');
 

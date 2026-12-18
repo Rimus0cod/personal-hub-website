@@ -34,7 +34,7 @@ jobs:
       - run: npm run test
       - run: npm run build
 
-      - name: Trigger Cloudflare Pages Deploy Hook (if configured)
+      - name: Trigger Cloudflare Workers Build Hook (if configured)
         env:
           DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
         run: |

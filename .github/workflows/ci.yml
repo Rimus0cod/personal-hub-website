@@ -33,13 +33,18 @@ jobs:
       - run: npm run test
       - run: npm run build
 
-      - name: Verify Cloudflare Pages build artifacts
+      - name: Verify Cloudflare Workers Static Assets artifacts
         run: |
+          test -f wrangler.jsonc
           test -f dist/_headers
           test -f dist/_redirects
+          test -f dist/404.html
           test -f dist/robots.txt
           test -f dist/sitemap-index.xml
           test -f dist/og-image.png
+
+      - name: Validate Wrangler static assets bundle (dry-run)
+        run: npx wrangler deploy --dry-run
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
