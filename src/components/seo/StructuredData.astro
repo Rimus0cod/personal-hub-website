@@ -1,0 +1,76 @@
+---
+import { getPublicEnv } from '@/config/env';
+import { siteConfig } from '@/config/site';
+import { getDictionary, LOCALES, type Locale } from '@/i18n';
+import { getAndroidReleaseResolution } from '@/releases';
+
+export type SeoPageType = 'home' | 'download' | 'faq' | 'default';
+
+interface Props {
+  locale: Locale;
+  description: string;
+  pathname: string;
+  pageType?: SeoPageType;
+}
+
+const { locale, description, pathname, pageType = 'default' } = Astro.props;
+const env = getPublicEnv();
+const dict = getDictionary(locale);
+const releaseState = getAndroidReleaseResolution();
+const pageUrl = `${env.siteUrl}${pathname}`;
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.name,
+  description,
+  url: pageUrl,
+  inLanguage: locale,
+};
+
+const softwareSchema =
+  pageType === 'home' || pageType === 'download'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: siteConfig.name,
+        description: dict.meta.homeDescription,
+        applicationCategory: 'HealthApplication',
+        operatingSystem: 'Android 6.0+',
+        inLanguage: [...LOCALES],
+        url: pageUrl,
+        ...(releaseState.latest
+          ? {
+              softwareVersion: releaseState.latest.version,
+              downloadUrl: releaseState.latest.apk.downloadUrl,
+              releaseNotes: releaseState.latest.releaseUrl,
+              datePublished: releaseState.latest.publishedAt,
+            }
+          : {}),
+      }
+    : null;
+
+const faqSchema =
+  pageType === 'faq'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: dict.faq.items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
+
+const schemas = [websiteSchema, softwareSchema, faqSchema].filter(Boolean);
+---
+
+{
+  schemas.map((schema) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

@@ -1,0 +1,26 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+
+const { eyebrow, title, subtitle } = Astro.props;
+---
+
+<Section spacing="compact" class="border-b border-border/70">
+  <Container>
+    <div class="max-w-3xl space-y-3">
+      <p class="text-xs font-medium text-text-muted">{eyebrow}</p>
+      <h1 class="text-[length:var(--text-h1)] leading-tight font-semibold tracking-tight text-text-primary">
+        {title}
+      </h1>
+      <p class="text-[length:var(--text-body-lg)] leading-relaxed text-text-secondary">
+        {subtitle}
+      </p>
+    </div>
+  </Container>
+</Section>

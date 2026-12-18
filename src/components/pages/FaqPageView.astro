@@ -1,0 +1,35 @@
+---
+import PageHeader from '@/components/pages/PageHeader.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import { getPagesDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getPagesDictionary(locale).faq;
+---
+
+<PageHeader eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.subtitle} />
+
+<Section spacing="compact">
+  <Container>
+    <h2 class="mb-6 text-[length:var(--text-h2)] font-bold tracking-tight text-text-primary">
+      {copy.audienceHeading}
+    </h2>
+    <div class="grid gap-4 md:grid-cols-3">
+      {copy.audienceCards.map((card) => (
+        <Card class="space-y-2">
+          <h3 class="text-base font-bold text-text-primary">{card.title}</h3>
+          <p class="text-sm leading-relaxed text-text-secondary">{card.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<FaqSection locale={locale} />

@@ -1,0 +1,17 @@
+﻿---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactPageView from '@/components/pages/ContactPageView.astro';
+import { getPagesDictionary } from '@/i18n';
+
+const locale = 'ru';
+const copy = getPagesDictionary(locale).contact;
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  pathname="/ru/contact/"
+>
+  <ContactPageView locale={locale} />
+</BaseLayout>

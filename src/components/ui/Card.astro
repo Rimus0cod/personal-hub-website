@@ -1,0 +1,18 @@
+---
+interface Props {
+  elevated?: boolean;
+  class?: string;
+}
+
+const { elevated = false, class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'rounded-2xl border border-border p-6 sm:p-7',
+    elevated ? 'bg-surface-elevated' : 'bg-surface',
+    className,
+  ]}
+>
+  <slot />
+</div>

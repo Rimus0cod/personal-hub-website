@@ -1,0 +1,37 @@
+---
+import { LOCALES, LOCALE_META, localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+  ariaLabel: string;
+}
+
+const { locale, pathname, ariaLabel } = Astro.props;
+---
+
+<nav aria-label={ariaLabel} class="inline-flex items-center rounded-xl border border-border bg-surface p-1">
+  {
+    LOCALES.map((item) => {
+      const href = localizePath(pathname, item);
+      const active = item === locale;
+      return (
+        <a
+          href={href}
+          hreflang={item}
+          aria-current={active ? 'page' : undefined}
+          data-analytics-event="language_select"
+          data-analytics-locale={item}
+          class:list={[
+            'inline-flex min-h-[36px] min-w-[38px] items-center justify-center rounded-lg px-2.5 text-xs font-semibold tracking-wide transition-colors',
+            active
+              ? 'bg-accent text-[#080D16]'
+              : 'text-text-secondary hover:bg-surface-elevated hover:text-text-primary',
+          ]}
+        >
+          {LOCALE_META[item].shortLabel}
+        </a>
+      );
+    })
+  }
+</nav>

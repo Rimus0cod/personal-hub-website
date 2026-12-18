@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DownloadPageView from '@/components/pages/DownloadPageView.astro';
+import { getPagesDictionary } from '@/i18n';
+
+const locale = 'uk';
+const copy = getPagesDictionary(locale).download;
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  pathname="/download/"
+  pageType="download"
+>
+  <DownloadPageView locale={locale} />
+</BaseLayout>

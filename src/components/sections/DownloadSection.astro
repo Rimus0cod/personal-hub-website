@@ -1,0 +1,276 @@
+---
+import {
+  AlertTriangle,
+  Check,
+  Download,
+  ExternalLink,
+  Send,
+  ShieldCheck,
+  Smartphone,
+} from 'lucide-react';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import MotionReveal from '@/components/ui/MotionReveal.tsx';
+import Section from '@/components/ui/Section.astro';
+import { externalLinks } from '@/config/links';
+import { getDictionary, type Locale } from '@/i18n';
+import {
+  formatApkSize,
+  formatReleaseDate,
+  getAndroidReleaseResolution,
+} from '@/releases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const releaseState = getAndroidReleaseResolution();
+const latest = releaseState.latest;
+const androidCard = dict.download.androidCard;
+---
+
+<Section id="download" spacing="default" class="border-t border-border/70">
+  <Container>
+    <div class="mb-10 max-w-2xl space-y-3 sm:mb-12">
+      <p class="text-xs font-medium text-text-muted">
+        {dict.download.eyebrow}
+      </p>
+      <h2 class="text-[length:var(--text-h2)] font-semibold tracking-tight text-text-primary">
+        {dict.download.title}
+      </h2>
+      <p class="text-[length:var(--text-body)] leading-relaxed text-text-secondary">
+        {dict.download.subtitle}
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <MotionReveal>
+        <Card elevated class="flex h-full flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <Badge tone="accent">{androidCard.badge}</Badge>
+              {latest && (
+                <span class="font-mono text-xs font-semibold text-success">
+                  {latest.tagName}
+                </span>
+              )}
+            </div>
+
+            <h3 class="text-xl font-semibold text-text-primary sm:text-2xl">
+              {androidCard.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-text-secondary">
+              {androidCard.description}
+            </p>
+
+            {releaseState.status === 'stale' && (
+              <div
+                role="status"
+                class="flex items-start gap-2.5 rounded-xl border border-warning/35 bg-warning/10 p-3.5 text-xs leading-relaxed text-warning"
+              >
+                <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                <span>{androidCard.staleNotice}</span>
+              </div>
+            )}
+
+            {latest ? (
+              <div class="min-w-0 space-y-3 rounded-xl border border-border bg-bg/75 p-4">
+                <dl class="grid grid-cols-2 gap-3 text-xs tabular-nums">
+                  <div class="min-w-0">
+                    <dt class="text-text-muted">{androidCard.versionLabel}</dt>
+                    <dd class="mt-0.5 font-mono font-semibold text-text-primary">
+                      v{latest.version}
+                    </dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="text-text-muted">{androidCard.dateLabel}</dt>
+                    <dd class="mt-0.5 font-medium text-text-primary">
+                      {formatReleaseDate(latest.publishedAt, locale)}
+                    </dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="text-text-muted">{androidCard.sizeLabel}</dt>
+                    <dd class="mt-0.5 font-medium text-text-primary">
+                      {formatApkSize(latest.apk.sizeBytes, locale)}
+                    </dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="text-text-muted">{androidCard.assetLabel}</dt>
+                    <dd class="mt-0.5 truncate font-mono text-text-primary" title={latest.apk.name}>
+                      {latest.apk.name}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div class="min-w-0 border-t border-border/80 pt-3 text-xs">
+                  <p class="text-text-muted">{androidCard.sha256Label}</p>
+                  {latest.apk.sha256 ? (
+                    <code class="mt-1 block break-all rounded bg-surface px-2 py-1.5 font-mono text-[11px] text-accent">
+                      {latest.apk.sha256}
+                    </code>
+                  ) : (
+                    <p class="mt-1 text-text-secondary">{androidCard.sha256Pending}</p>
+                  )}
+                </div>
+
+                <div class="min-w-0 border-t border-border/80 pt-3 text-xs">
+                  <p class="text-text-muted">{androidCard.notesLabel}</p>
+                  <p class="mt-1 [overflow-wrap:anywhere] leading-relaxed text-text-secondary">
+                    {latest.releaseNotes || androidCard.noNotesLabel}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div
+                role="status"
+                class="space-y-2 rounded-xl border border-danger/35 bg-danger/10 p-4 text-xs leading-relaxed"
+              >
+                <p class="font-semibold text-danger">{androidCard.unavailableTitle}</p>
+                <p class="text-text-secondary">{androidCard.unavailableDescription}</p>
+              </div>
+            )}
+
+            <ul class="space-y-2 pt-1 text-sm text-text-secondary">
+              {
+                androidCard.specs.map((spec) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{spec}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="space-y-3 border-t border-border pt-5">
+            {latest ? (
+              <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click" class="w-full">
+                <Download size={18} aria-hidden="true" />
+                <span>{`${androidCard.ctaReady} (${latest.tagName})`}</span>
+              </Button>
+            ) : (
+              <Button variant="primary" size="lg" disabled class="w-full">
+                <Smartphone size={18} aria-hidden="true" />
+                <span>{androidCard.ctaUnavailable}</span>
+              </Button>
+            )}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
+              <span class="font-mono">{androidCard.packageLabel}</span>
+              {latest ? (
+                <a
+                  href={latest.releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover"
+                >
+                  <span>{androidCard.releasePageLabel}</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              ) : (
+                externalLinks.githubReleases.href && (
+                  <a
+                    href={externalLinks.githubReleases.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover"
+                  >
+                    <span>{androidCard.releasesLinkLabel}</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                )
+              )}
+            </div>
+
+            {releaseState.previous.length > 0 && (
+              <div class="border-t border-border/70 pt-3">
+                <p class="mb-2 text-xs font-semibold text-text-muted">
+                  {androidCard.previousTitle}
+                </p>
+                <ul class="space-y-1.5 text-xs">
+                  {releaseState.previous.slice(0, 3).map((prev) => (
+                    <li class="flex items-center justify-between gap-2">
+                      <a
+                        href={prev.apk.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-text-secondary hover:text-accent"
+                      >
+                        {prev.tagName} · {prev.apk.name}
+                      </a>
+                      <span class="text-text-muted">
+                        {formatApkSize(prev.apk.sizeBytes, locale)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Card>
+      </MotionReveal>
+
+      <MotionReveal delay={0.08}>
+        <Card class="flex h-full flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <Badge tone="neutral">{dict.download.telegramCard.badge}</Badge>
+            <h3 class="text-xl font-semibold text-text-primary sm:text-2xl">
+              {dict.download.telegramCard.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-text-secondary">
+              {dict.download.telegramCard.description}
+            </p>
+            <ul class="space-y-2.5 pt-1 text-sm text-text-secondary">
+              {
+                dict.download.telegramCard.specs.map((spec) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{spec}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="space-y-3 border-t border-border pt-5">
+            {
+              externalLinks.telegramMiniApp.href ? (
+                <Button
+                  href={externalLinks.telegramMiniApp.href}
+                  variant="secondary"
+                  size="lg"
+                  external
+                  analyticsEvent="telegram_launch_click"
+                  class="w-full"
+                >
+                  <Send size={18} aria-hidden="true" />
+                  <span>{dict.download.telegramCard.ctaReady}</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </Button>
+              ) : (
+                <>
+                  <Button variant="secondary" size="lg" disabled class="w-full">
+                    <Send size={18} aria-hidden="true" />
+                    <span>{dict.download.telegramCard.ctaPending}</span>
+                  </Button>
+                  <p class="text-center text-xs text-text-muted">
+                    {dict.download.telegramCard.pendingNote}
+                  </p>
+                </>
+              )
+            }
+          </div>
+        </Card>
+      </MotionReveal>
+    </div>
+
+    <div class="mt-6 flex items-start gap-3 rounded-xl border border-border bg-surface/60 p-4 text-xs leading-relaxed text-text-secondary">
+      <ShieldCheck size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+      <p>{dict.download.integrityNote}</p>
+    </div>
+  </Container>
+</Section>

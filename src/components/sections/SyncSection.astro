@@ -1,0 +1,118 @@
+---
+import { ArrowLeftRight, Check, Database, Send, Smartphone } from 'lucide-react';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import MotionReveal from '@/components/ui/MotionReveal.tsx';
+import Section from '@/components/ui/Section.astro';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<Section id="sync" spacing="default" class="border-t border-border/70">
+  <Container>
+    <div class="mb-10 max-w-2xl space-y-3 sm:mb-12">
+      <p class="text-xs font-medium text-text-muted">
+        {dict.sync.eyebrow}
+      </p>
+      <h2 class="text-[length:var(--text-h2)] font-semibold tracking-tight text-text-primary">
+        {dict.sync.title}
+      </h2>
+      <p class="text-[length:var(--text-body)] leading-relaxed text-text-secondary">
+        {dict.sync.subtitle}
+      </p>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-3 lg:items-stretch">
+      <MotionReveal>
+        <Card class="flex h-full flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg text-text-secondary">
+              <Smartphone size={18} strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="text-[length:var(--text-h3)] font-semibold text-text-primary">
+                {dict.sync.androidTitle}
+              </h3>
+              <p class="mt-1 text-xs font-medium text-text-muted">
+                {dict.sync.androidSubtitle}
+              </p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-text-secondary">
+              {
+                dict.sync.androidPoints.map((point) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </Card>
+      </MotionReveal>
+
+      <MotionReveal delay={0.06}>
+        <Card elevated class="flex h-full flex-col justify-between gap-6 border-accent/35">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-accent/30 bg-accent-soft text-accent">
+                <Database size={18} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <ArrowLeftRight size={18} strokeWidth={1.5} className="text-text-muted" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="text-[length:var(--text-h3)] font-semibold text-text-primary">
+                {dict.sync.hubTitle}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-text-secondary">
+                {dict.sync.hubSubtitle}
+              </p>
+            </div>
+          </div>
+
+          <ol class="space-y-2 rounded-xl border border-border bg-bg/70 p-4 text-xs font-medium text-text-secondary">
+            {
+              dict.sync.flowSteps.map((step) => (
+                <li class="leading-relaxed">{step}</li>
+              ))
+            }
+          </ol>
+        </Card>
+      </MotionReveal>
+
+      <MotionReveal delay={0.12}>
+        <Card class="flex h-full flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg text-text-secondary">
+              <Send size={18} strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="text-[length:var(--text-h3)] font-semibold text-text-primary">
+                {dict.sync.telegramTitle}
+              </h3>
+              <p class="mt-1 text-xs font-medium text-text-muted">
+                {dict.sync.telegramSubtitle}
+              </p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-text-secondary">
+              {
+                dict.sync.telegramPoints.map((point) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </Card>
+      </MotionReveal>
+    </div>
+  </Container>
+</Section>

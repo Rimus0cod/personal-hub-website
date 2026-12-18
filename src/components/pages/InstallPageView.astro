@@ -1,0 +1,61 @@
+---
+import { RefreshCw, Send, Shield, Smartphone } from 'lucide-react';
+import PageHeader from '@/components/pages/PageHeader.astro';
+import InstallSection from '@/components/sections/InstallSection.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import { getPagesDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getPagesDictionary(locale).install;
+---
+
+<PageHeader eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.subtitle} />
+<InstallSection locale={locale} />
+
+<Section spacing="default" class="border-t border-border/70">
+  <Container>
+    <div class="grid gap-6 md:grid-cols-2">
+      <Card class="space-y-4">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/25 bg-accent-soft text-accent">
+          <Send size={18} aria-hidden="true" />
+        </div>
+        <h2 class="text-lg font-bold text-text-primary">{copy.telegramTitle}</h2>
+        <ol class="space-y-2 text-sm leading-relaxed text-text-secondary">
+          {copy.telegramSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </Card>
+
+      <Card class="space-y-4">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/25 bg-accent-soft text-accent">
+          <Smartphone size={18} aria-hidden="true" />
+        </div>
+        <h2 class="text-lg font-bold text-text-primary">{copy.syncTitle}</h2>
+        <p class="text-sm leading-relaxed text-text-secondary">{copy.syncDescription}</p>
+      </Card>
+
+      <Card class="space-y-4">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/25 bg-accent-soft text-accent">
+          <RefreshCw size={18} aria-hidden="true" />
+        </div>
+        <h2 class="text-lg font-bold text-text-primary">{copy.updatesTitle}</h2>
+        <p class="text-sm leading-relaxed text-text-secondary">{copy.updatesDescription}</p>
+      </Card>
+
+      <Card class="space-y-4">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/25 bg-accent-soft text-accent">
+          <Shield size={18} aria-hidden="true" />
+        </div>
+        <h2 class="text-lg font-bold text-text-primary">{copy.variantsTitle}</h2>
+        <p class="text-sm leading-relaxed text-text-secondary">{copy.variantsDescription}</p>
+      </Card>
+    </div>
+  </Container>
+</Section>

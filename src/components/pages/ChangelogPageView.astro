@@ -1,0 +1,104 @@
+---
+import { Download, ExternalLink } from 'lucide-react';
+import PageHeader from '@/components/pages/PageHeader.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import { externalLinks } from '@/config/links';
+import { getDictionary, getPagesDictionary, type Locale } from '@/i18n';
+import {
+  formatApkSize,
+  formatReleaseDate,
+  getAndroidReleaseResolution,
+} from '@/releases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const copy = getPagesDictionary(locale).changelog;
+const releaseState = getAndroidReleaseResolution();
+const allReleases = [
+  ...(releaseState.latest ? [releaseState.latest] : []),
+  ...releaseState.previous,
+];
+---
+
+<PageHeader eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.subtitle} />
+
+<Section spacing="default">
+  <Container>
+    {allReleases.length > 0 ? (
+      <div class="space-y-6">
+        {allReleases.map((rel, index) => (
+          <Card elevated={index === 0} class="min-w-0 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 class="font-mono text-xl font-bold text-text-primary">{rel.tagName}</h2>
+                {index === 0 && <Badge tone="accent">{copy.latestBadge}</Badge>}
+              </div>
+              <span class="text-sm text-text-secondary">
+                {formatReleaseDate(rel.publishedAt, locale)}
+              </span>
+            </div>
+
+            <div class="grid min-w-0 gap-3 rounded-xl border border-border bg-bg/75 p-4 text-xs sm:grid-cols-3">
+              <div class="min-w-0">
+                <p class="text-text-muted">{dict.download.androidCard.assetLabel}</p>
+                <p class="mt-0.5 [overflow-wrap:anywhere] font-mono text-text-primary">
+                  {rel.apk.name}
+                </p>
+              </div>
+              <div class="min-w-0">
+                <p class="text-text-muted">{dict.download.androidCard.sizeLabel}</p>
+                <p class="mt-0.5 font-medium text-text-primary">
+                  {formatApkSize(rel.apk.sizeBytes, locale)}
+                </p>
+              </div>
+              <div class="min-w-0 sm:col-span-3">
+                <p class="text-text-muted">{dict.download.androidCard.sha256Label}</p>
+                {rel.apk.sha256 ? (
+                  <code class="mt-1 block break-all rounded bg-surface px-2 py-1.5 font-mono text-[11px] text-accent">
+                    {rel.apk.sha256}
+                  </code>
+                ) : (
+                  <p class="mt-1 text-text-secondary">{dict.download.androidCard.sha256Pending}</p>
+                )}
+              </div>
+            </div>
+
+            <p class="text-sm leading-relaxed [overflow-wrap:anywhere] text-text-secondary">
+              {rel.releaseNotes || dict.download.androidCard.noNotesLabel}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <Button href={rel.apk.downloadUrl} variant="primary" size="sm" external analyticsEvent="android_download_click">
+                <Download size={15} aria-hidden="true" />
+                <span>{dict.download.androidCard.ctaReady}</span>
+              </Button>
+              <Button href={rel.releaseUrl} variant="secondary" size="sm" external>
+                <span>{dict.download.androidCard.releasePageLabel}</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </Button>
+            </div>
+          </Card>
+        ))}
+      </div>
+    ) : (
+      <Card class="space-y-4">
+        <h2 class="text-lg font-bold text-text-primary">{copy.emptyTitle}</h2>
+        <p class="text-sm leading-relaxed text-text-secondary">{copy.emptyDescription}</p>
+        {externalLinks.githubReleases.href && (
+          <Button href={externalLinks.githubReleases.href} variant="secondary" size="md" external>
+            <span>{copy.githubAllReleases}</span>
+            <ExternalLink size={15} aria-hidden="true" />
+          </Button>
+        )}
+      </Card>
+    )}
+  </Container>
+</Section>

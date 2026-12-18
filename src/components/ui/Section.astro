@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  spacing?: 'none' | 'compact' | 'default' | 'spacious';
+  class?: string;
+}
+
+const { id, spacing = 'default', class: className = '' } = Astro.props;
+
+const spacingClasses: Record<NonNullable<Props['spacing']>, string> = {
+  none: '',
+  compact: 'py-10 sm:py-12',
+  default: 'py-14 sm:py-20',
+  spacious: 'py-16 sm:py-24 lg:py-28',
+};
+---
+
+<section id={id} class:list={[spacingClasses[spacing], className]}>
+  <slot />
+</section>

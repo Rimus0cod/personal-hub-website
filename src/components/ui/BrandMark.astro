@@ -1,0 +1,29 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+
+const { size = 32, class: className = '' } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 108 108"
+  fill="none"
+  aria-hidden="true"
+  class={className}
+>
+  <rect width="108" height="108" rx="24" fill="var(--color-brand-mark)" />
+  <path
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M54 24C37.4315 24 24 37.4315 24 54C24 70.5685 37.4315 84 54 84C70.5685 84 84 70.5685 84 54C84 37.4315 70.5685 24 54 24ZM54 76.5C41.5736 76.5 31.5 66.4264 31.5 54C31.5 41.5736 41.5736 31.5 54 31.5C66.4264 31.5 76.5 41.5736 76.5 54C76.5 66.4264 66.4264 76.5 54 76.5Z"
+  />
+  <rect x="40" y="40" width="11.5" height="11.5" rx="2" fill="#FFFFFF" />
+  <rect x="56.5" y="40" width="11.5" height="11.5" rx="2" fill="#FFFFFF" />
+  <rect x="40" y="56.5" width="11.5" height="11.5" rx="2" fill="#FFFFFF" />
+  <rect x="56.5" y="56.5" width="11.5" height="11.5" rx="2" fill="#FFFFFF" />
+</svg>

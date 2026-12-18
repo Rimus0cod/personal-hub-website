@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  pathname: string;
+}
+
+const { locale, title, description, pathname } = Astro.props;
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  pathname={pathname}
+  noindex={true}
+>
+  <slot />
+</BaseLayout>

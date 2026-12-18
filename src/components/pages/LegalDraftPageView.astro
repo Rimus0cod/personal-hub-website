@@ -1,0 +1,30 @@
+---
+import PageHeader from '@/components/pages/PageHeader.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import type { LegalDraftCopy } from '@/i18n/pages/types';
+
+interface Props {
+  copy: LegalDraftCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<PageHeader eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.subtitle} />
+
+<Section spacing="default">
+  <Container>
+    <div class="mx-auto max-w-3xl space-y-4">
+      {copy.sections.map((section) => (
+        <Card class="space-y-3">
+          <h2 class="text-lg font-semibold text-text-primary">{section.title}</h2>
+          {section.paragraphs.map((p) => (
+            <p class="text-sm leading-relaxed text-text-secondary">{p}</p>
+          ))}
+        </Card>
+      ))}
+    </div>
+  </Container>
+</Section>

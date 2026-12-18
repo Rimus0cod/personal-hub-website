@@ -1,0 +1,17 @@
+---
+import ErrorLayout from '@/layouts/ErrorLayout.astro';
+import ErrorView from '@/components/sections/ErrorView.astro';
+import { getDictionary } from '@/i18n';
+
+const locale = 'ru';
+const dict = getDictionary(locale);
+---
+
+<ErrorLayout
+  locale={locale}
+  title={dict.meta.serverErrorTitle}
+  description={dict.meta.serverErrorDescription}
+  pathname="/ru/500"
+>
+  <ErrorView locale={locale} status={500} />
+</ErrorLayout>

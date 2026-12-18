@@ -1,0 +1,92 @@
+---
+import { Download, ExternalLink, Send, Smartphone } from 'lucide-react';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import MotionReveal from '@/components/ui/MotionReveal.tsx';
+import Section from '@/components/ui/Section.astro';
+import { externalLinks } from '@/config/links';
+import { getDictionary, type Locale } from '@/i18n';
+import { getAndroidReleaseResolution } from '@/releases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const releaseState = getAndroidReleaseResolution();
+const latest = releaseState.latest;
+---
+
+<Section id="cta" spacing="spacious" class="border-t border-border/70">
+  <Container>
+    <MotionReveal>
+      <Card
+        elevated
+        class="relative overflow-hidden border-border-strong/70 bg-surface-elevated p-7 text-center sm:p-12"
+      >
+        <div class="mx-auto max-w-2xl space-y-5">
+          <p class="text-xs font-medium text-text-muted">{dict.finalCta.badge}</p>
+          <h2 class="text-[length:var(--text-h1)] leading-tight font-semibold tracking-tight text-text-primary">
+            {dict.finalCta.title}
+          </h2>
+          <p class="text-[length:var(--text-body-lg)] leading-relaxed text-text-secondary">
+            {dict.finalCta.subtitle}
+          </p>
+
+          <div class="flex flex-col justify-center gap-3 pt-2 sm:flex-row sm:flex-wrap">
+            {
+              latest ? (
+                <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click">
+                  <Download size={18} aria-hidden="true" />
+                  <span>{`${dict.hero.androidCtaReady} (${latest.tagName})`}</span>
+                </Button>
+              ) : (
+                <Button variant="primary" size="lg" disabled>
+                  <Smartphone size={18} aria-hidden="true" />
+                  <span>{dict.hero.androidCtaUnavailable}</span>
+                </Button>
+              )
+            }
+            {
+              externalLinks.telegramMiniApp.href ? (
+                <Button
+                  href={externalLinks.telegramMiniApp.href}
+                  variant="secondary"
+                  size="lg"
+                  external
+                  analyticsEvent="telegram_launch_click"
+                >
+                  <Send size={18} aria-hidden="true" />
+                  <span>{dict.hero.telegramCtaReady}</span>
+                </Button>
+              ) : (
+                <Button variant="secondary" size="lg" disabled>
+                  <Send size={18} aria-hidden="true" />
+                  <span>{dict.hero.telegramCtaPending}</span>
+                </Button>
+              )
+            }
+          </div>
+
+          {
+            externalLinks.githubRepo.href && (
+              <div class="pt-1">
+                <a
+                  href={externalLinks.githubRepo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
+                >
+                  <span>{dict.finalCta.githubLabel}</span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              </div>
+            )
+          }
+        </div>
+      </Card>
+    </MotionReveal>
+  </Container>
+</Section>

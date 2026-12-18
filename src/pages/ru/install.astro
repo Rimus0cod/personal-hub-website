@@ -1,0 +1,17 @@
+﻿---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import InstallPageView from '@/components/pages/InstallPageView.astro';
+import { getPagesDictionary } from '@/i18n';
+
+const locale = 'ru';
+const copy = getPagesDictionary(locale).install;
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  pathname="/ru/install/"
+>
+  <InstallPageView locale={locale} />
+</BaseLayout>

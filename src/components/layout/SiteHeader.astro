@@ -1,0 +1,81 @@
+---
+import BrandMark from '@/components/ui/BrandMark.astro';
+import Container from '@/components/ui/Container.astro';
+import LanguageSwitcher from '@/components/navigation/LanguageSwitcher.astro';
+import MobileNav from '@/components/navigation/MobileNav.tsx';
+import { siteConfig } from '@/config/site';
+import { getDictionary, localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+
+const { locale, pathname } = Astro.props;
+const dict = getDictionary(locale);
+const homeHref = localizePath('/', locale);
+
+const navItems = [
+  { label: dict.nav.download, href: localizePath('/download/', locale) },
+  { label: dict.nav.install, href: localizePath('/install/', locale) },
+  { label: dict.nav.changelog, href: localizePath('/changelog/', locale) },
+  { label: dict.nav.faq, href: localizePath('/faq/', locale) },
+  { label: dict.nav.contact, href: localizePath('/contact/', locale) },
+];
+---
+
+<header class="sticky top-0 z-30 border-b border-border/80 bg-bg/85 backdrop-blur-md">
+  <Container>
+    <div class="flex h-16 items-center justify-between gap-4 sm:h-[72px]">
+      <a
+        href={homeHref}
+        class="inline-flex min-h-[44px] items-center gap-3 rounded-xl pr-2 transition-opacity hover:opacity-90"
+      >
+        <BrandMark size={32} />
+        <span class="text-base font-bold tracking-tight text-text-primary sm:text-lg">
+          {siteConfig.name}
+        </span>
+      </a>
+
+      <nav aria-label={dict.a11y.primaryNav} class="hidden items-center gap-1 lg:flex">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={pathname === item.href ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium transition-colors',
+                pathname === item.href
+                  ? 'bg-surface text-accent'
+                  : 'text-text-secondary hover:bg-surface hover:text-text-primary',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <LanguageSwitcher
+          locale={locale}
+          pathname={pathname}
+          ariaLabel={dict.a11y.languageSwitcher}
+        />
+      </div>
+
+      <MobileNav
+        client:media="(max-width: 1023px)"
+        locale={locale}
+        pathname={pathname}
+        navItems={navItems}
+        labels={{
+          openMenu: dict.a11y.openMenu,
+          closeMenu: dict.a11y.closeMenu,
+          menuTitle: dict.a11y.mobileMenuTitle,
+          languageLabel: dict.a11y.languageSwitcher,
+        }}
+      />
+    </div>
+  </Container>
+</header>

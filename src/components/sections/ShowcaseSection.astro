@@ -1,0 +1,67 @@
+---
+import { Check } from 'lucide-react';
+import Container from '@/components/ui/Container.astro';
+import MediaShowcase, { type ShowcaseKind } from '@/components/ui/MediaShowcase.tsx';
+import MotionReveal from '@/components/ui/MotionReveal.tsx';
+import Section from '@/components/ui/Section.astro';
+import { mediaManifest } from '@/config/media';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  id: string;
+  locale: Locale;
+  kind: ShowcaseKind;
+  reversed?: boolean;
+}
+
+const { id, locale, kind, reversed = false } = Astro.props;
+const dict = getDictionary(locale);
+const copy = dict.showcases[kind];
+const assets = mediaManifest[kind];
+---
+
+<Section id={id} spacing="default" class="border-t border-border/70">
+  <Container>
+    <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class:list={['space-y-5 lg:col-span-5', reversed ? 'lg:order-2' : 'lg:order-1']}>
+        <MotionReveal>
+          <div class="space-y-4">
+            <p class="text-xs font-medium text-text-muted">
+              {copy.eyebrow}
+            </p>
+            <h2 class="text-[length:var(--text-h2)] font-semibold tracking-tight text-text-primary">
+              {copy.title}
+            </h2>
+            <p class="text-[length:var(--text-body)] leading-relaxed text-text-secondary">
+              {copy.subtitle}
+            </p>
+            <ul class="space-y-2.5 pt-2 text-sm text-text-secondary">
+              {
+                copy.bullets.map((bullet) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </MotionReveal>
+      </div>
+
+      <div class:list={['lg:col-span-7', reversed ? 'lg:order-1' : 'lg:order-2']}>
+        <MotionReveal delay={0.08}>
+          <MediaShowcase
+            client:visible
+            locale={locale}
+            kind={kind}
+            tabs={copy.tabs}
+            assets={assets}
+            pendingAssetLabel={copy.pendingAssetLabel}
+            tablistLabel={dict.a11y.showcaseTabsLabel}
+          />
+        </MotionReveal>
+      </div>
+    </div>
+  </Container>
+</Section>

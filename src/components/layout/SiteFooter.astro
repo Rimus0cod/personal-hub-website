@@ -1,0 +1,144 @@
+---
+import BrandMark from '@/components/ui/BrandMark.astro';
+import Container from '@/components/ui/Container.astro';
+import { externalLinks } from '@/config/links';
+import { siteConfig } from '@/config/site';
+import { getDictionary, LOCALES, LOCALE_META, localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+
+const { locale, pathname } = Astro.props;
+const dict = getDictionary(locale);
+const homeHref = localizePath('/', locale);
+---
+
+<footer class="border-t border-border bg-surface/40">
+  <Container>
+    <div class="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+      <div class="space-y-4 sm:col-span-2 lg:col-span-1">
+        <a href={homeHref} class="inline-flex items-center gap-3">
+          <BrandMark size={28} />
+          <span class="text-base font-bold tracking-tight text-text-primary">
+            {siteConfig.name}
+          </span>
+        </a>
+        <p class="max-w-xs text-sm leading-relaxed text-text-secondary">
+          {dict.footer.description}
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xs font-medium text-text-muted">
+          {dict.footer.productHeading}
+        </h2>
+        <ul class="space-y-1.5 text-sm text-text-secondary">
+          <li>
+            <a href={localizePath('/download/', locale)} class="inline-flex min-h-[36px] items-center hover:text-text-primary">
+              {dict.nav.download}
+            </a>
+          </li>
+          <li>
+            <a href={localizePath('/install/', locale)} class="inline-flex min-h-[36px] items-center hover:text-text-primary">
+              {dict.nav.install}
+            </a>
+          </li>
+          <li>
+            <a href={localizePath('/changelog/', locale)} class="inline-flex min-h-[36px] items-center hover:text-text-primary">
+              {dict.nav.changelog}
+            </a>
+          </li>
+          <li>
+            <a href={localizePath('/faq/', locale)} class="inline-flex min-h-[36px] items-center hover:text-text-primary">
+              {dict.nav.faq}
+            </a>
+          </li>
+          <li>
+            <a href={localizePath('/contact/', locale)} class="inline-flex min-h-[36px] items-center hover:text-text-primary">
+              {dict.nav.contact}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xs font-medium text-text-muted">
+          {dict.footer.platformsHeading}
+        </h2>
+        <ul class="space-y-1.5 text-sm text-text-secondary">
+          {externalLinks.githubRepo.href && (
+            <li>
+              <a
+                href={externalLinks.githubRepo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[36px] items-center hover:text-text-primary"
+              >
+                {dict.footer.githubRepoLabel}
+              </a>
+            </li>
+          )}
+          {externalLinks.githubReleases.href && (
+            <li>
+              <a
+                href={externalLinks.githubReleases.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[36px] items-center hover:text-text-primary"
+              >
+                {dict.footer.githubReleasesLabel}
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={localizePath('/privacy/', locale)} class="inline-flex min-h-[36px] items-center hover:text-text-primary">
+              {dict.nav.privacy}
+            </a>
+          </li>
+          <li>
+            <a href={localizePath('/terms/', locale)} class="inline-flex min-h-[36px] items-center hover:text-text-primary">
+              {dict.nav.terms}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xs font-medium text-text-muted">
+          {dict.footer.languagesHeading}
+        </h2>
+        <ul class="space-y-1.5 text-sm">
+          {
+            LOCALES.map((item) => {
+              const active = item === locale;
+              return (
+                <li>
+                  <a
+                    href={localizePath(pathname, item)}
+                    hreflang={item}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'inline-flex min-h-[36px] items-center transition-colors',
+                      active ? 'font-semibold text-accent' : 'text-text-secondary hover:text-text-primary',
+                    ]}
+                  >
+                    {LOCALE_META[item].nativeName}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2 border-t border-border py-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p class="tabular-nums">
+        {siteConfig.name} · v{siteConfig.latestVerifiedVersion} ({siteConfig.packageId})
+      </p>
+      <p>{dict.footer.stageLabel}</p>
+    </div>
+  </Container>
+</footer>

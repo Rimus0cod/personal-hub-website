@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LegalDraftPageView from '@/components/pages/LegalDraftPageView.astro';
+import { getPagesDictionary } from '@/i18n';
+
+const locale = 'uk';
+const copy = getPagesDictionary(locale).privacy;
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  pathname="/privacy/"
+>
+  <LegalDraftPageView copy={copy} />
+</BaseLayout>

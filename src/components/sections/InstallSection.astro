@@ -1,0 +1,50 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import MotionReveal from '@/components/ui/MotionReveal.tsx';
+import Section from '@/components/ui/Section.astro';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<Section id="install" spacing="default" class="border-t border-border/70">
+  <Container>
+    <div class="mb-10 max-w-2xl space-y-3 sm:mb-12">
+      <p class="text-xs font-medium text-text-muted">
+        {dict.install.eyebrow}
+      </p>
+      <h2 class="text-[length:var(--text-h2)] font-semibold tracking-tight text-text-primary">
+        {dict.install.title}
+      </h2>
+      <p class="text-[length:var(--text-body)] leading-relaxed text-text-secondary">
+        {dict.install.subtitle}
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        dict.install.steps.map((item, index) => (
+          <MotionReveal delay={index * 0.05}>
+            <Card class="flex h-full flex-col gap-4">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg font-mono text-xs font-medium tabular-nums text-text-secondary">
+                {item.step}
+              </span>
+              <div class="space-y-2">
+                <h3 class="text-base font-semibold text-text-primary">{item.title}</h3>
+                <p class="text-sm leading-relaxed text-text-secondary">
+                  {item.description}
+                </p>
+              </div>
+            </Card>
+          </MotionReveal>
+        ))
+      }
+    </div>
+  </Container>
+</Section>

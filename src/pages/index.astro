@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LandingPage from '@/components/sections/LandingPage.astro';
+import { getDictionary } from '@/i18n';
+
+const locale = 'uk';
+const dict = getDictionary(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={dict.meta.homeTitle}
+  description={dict.meta.homeDescription}
+  pathname="/"
+  pageType="home"
+>
+  <LandingPage locale={locale} />
+</BaseLayout>

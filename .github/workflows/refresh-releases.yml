@@ -1,0 +1,45 @@
+name: Refresh Release Metadata
+
+on:
+  repository_dispatch:
+    types: [android-release-published]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-release-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run sync:releases
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+
+      - name: Trigger Cloudflare Pages Deploy Hook (if configured)
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$DEPLOY_HOOK" > /dev/null
+          else
+            echo "CLOUDFLARE_DEPLOY_HOOK_URL not configured; skipping deploy trigger."
+          fi

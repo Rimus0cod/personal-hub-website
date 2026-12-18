@@ -1,0 +1,60 @@
+---
+import '@/styles/global.css';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SeoHead from '@/components/seo/SeoHead.astro';
+import type { SeoPageType } from '@/components/seo/StructuredData.astro';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  pathname: string;
+  noindex?: boolean;
+  pageType?: SeoPageType;
+}
+
+const {
+  locale,
+  title,
+  description,
+  pathname,
+  noindex = false,
+  pageType = 'default',
+} = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <SeoHead
+      locale={locale}
+      title={title}
+      description={description}
+      pathname={pathname}
+      noindex={noindex}
+      pageType={pageType}
+    />
+    <noscript>
+      <style is:inline>
+        [data-motion-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-bg text-text-primary">
+    <a href="#main-content" class="skip-link">{dict.a11y.skipToContent}</a>
+    <SiteHeader locale={locale} pathname={pathname} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} pathname={pathname} />
+    <script>
+      import '@/scripts/analytics-init';
+    </script>
+  </body>
+</html>

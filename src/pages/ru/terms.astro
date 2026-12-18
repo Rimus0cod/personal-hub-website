@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LegalDraftPageView from '@/components/pages/LegalDraftPageView.astro';
+import { getPagesDictionary } from '@/i18n';
+
+const locale = 'ru';
+const copy = getPagesDictionary(locale).terms;
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  pathname="/ru/terms/"
+>
+  <LegalDraftPageView copy={copy} />
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import { getDictionary, localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  status: 404 | 500;
+}
+
+const { locale, status } = Astro.props;
+const dict = getDictionary(locale);
+const copy = status === 404 ? dict.errors.notFound : dict.errors.serverError;
+const homeHref = localizePath('/', locale);
+---
+
+<Section spacing="spacious">
+  <Container>
+    <Card elevated class="mx-auto max-w-xl space-y-6 text-center sm:p-10">
+      <div class="flex justify-center">
+        <Badge tone={status === 404 ? 'accent' : 'neutral'}>{copy.badge}</Badge>
+      </div>
+      <div class="space-y-3">
+        <h1 class="text-[length:var(--text-h1)] font-bold tracking-tight text-text-primary">
+          {copy.title}
+        </h1>
+        <p class="text-[length:var(--text-body)] leading-relaxed text-text-secondary">
+          {copy.description}
+        </p>
+      </div>
+      <div class="pt-2">
+        <Button href={homeHref} variant="primary" size="md">
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>{copy.homeCta}</span>
+        </Button>
+      </div>
+    </Card>
+  </Container>
+</Section>

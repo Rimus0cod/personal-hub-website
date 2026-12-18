@@ -1,0 +1,43 @@
+---
+import { ArrowRight, ShieldCheck } from 'lucide-react';
+import PageHeader from '@/components/pages/PageHeader.astro';
+import DownloadSection from '@/components/sections/DownloadSection.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import { getPagesDictionary, localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pages = getPagesDictionary(locale);
+const copy = pages.download;
+const installHref = localizePath('/install/', locale);
+---
+
+<PageHeader eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.subtitle} />
+<DownloadSection locale={locale} />
+
+<Section spacing="compact" class="border-t border-border/70">
+  <Container>
+    <Card class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+      <div class="max-w-2xl space-y-2">
+        <div class="inline-flex items-center gap-2 text-sm font-bold text-text-primary">
+          <ShieldCheck size={18} className="text-accent" aria-hidden="true" />
+          <span>{copy.verifyTitle}</span>
+        </div>
+        <p class="text-sm leading-relaxed text-text-secondary">{copy.verifyDescription}</p>
+        <p class="text-xs text-text-muted">{copy.verifyCommandHint}</p>
+      </div>
+      <div class="shrink-0">
+        <Button href={installHref} variant="secondary" size="md" analyticsEvent="install_guide_open">
+          <span>{copy.installGuideCta}</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </Button>
+      </div>
+    </Card>
+  </Container>
+</Section>

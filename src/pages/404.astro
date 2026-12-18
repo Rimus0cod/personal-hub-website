@@ -1,0 +1,17 @@
+---
+import ErrorLayout from '@/layouts/ErrorLayout.astro';
+import ErrorView from '@/components/sections/ErrorView.astro';
+import { getDictionary } from '@/i18n';
+
+const locale = 'uk';
+const dict = getDictionary(locale);
+---
+
+<ErrorLayout
+  locale={locale}
+  title={dict.meta.notFoundTitle}
+  description={dict.meta.notFoundDescription}
+  pathname="/404"
+>
+  <ErrorView locale={locale} status={404} />
+</ErrorLayout>
