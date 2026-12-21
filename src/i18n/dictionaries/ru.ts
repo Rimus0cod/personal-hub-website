@@ -361,7 +361,7 @@ export const ru: Dictionary = {
         step: '01',
         title: 'Скачайте APK',
         description:
-          'Нажмите кнопку выше, чтобы скачать файл app-personal.apk или актуальный релиз Personal-Hub-v1.3.4.apk.',
+          'Нажмите кнопку выше, чтобы скачать актуальный стабильный APK-файл из GitHub Releases.',
       },
       {
         step: '02',

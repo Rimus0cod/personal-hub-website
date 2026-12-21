@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "build:ci": "npm run sync:releases && npm run build",
+    "build": "npm run sync:releases && astro build",
+    "build:ci": "npm run sync:releases && astro build",
     "sync:releases": "node scripts/sync-release-manifest.mjs",
     "preview": "astro preview",
     "typecheck": "astro check && tsc --noEmit",

@@ -361,7 +361,7 @@ export const uk: Dictionary = {
         step: '01',
         title: 'Завантажте APK',
         description:
-          'Натисніть кнопку вище, щоб завантажити файл app-personal.apk або актуальний реліз Personal-Hub-v1.3.4.apk.',
+          'Натисніть кнопку вище, щоб завантажити актуальний стабільний APK-файл із GitHub Releases.',
       },
       {
         step: '02',

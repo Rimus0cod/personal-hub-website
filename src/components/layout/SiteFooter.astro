@@ -4,6 +4,7 @@ import Container from '@/components/ui/Container.astro';
 import { externalLinks } from '@/config/links';
 import { siteConfig } from '@/config/site';
 import { getDictionary, LOCALES, LOCALE_META, localizePath, type Locale } from '@/i18n';
+import { getAndroidReleaseResolution } from '@/releases';
 
 interface Props {
   locale: Locale;
@@ -13,6 +14,7 @@ interface Props {
 const { locale, pathname } = Astro.props;
 const dict = getDictionary(locale);
 const homeHref = localizePath('/', locale);
+const latestVersion = getAndroidReleaseResolution().latest?.version ?? null;
 ---
 
 <footer class="border-t border-border bg-surface/40">
@@ -136,7 +138,9 @@ const homeHref = localizePath('/', locale);
 
     <div class="flex flex-col gap-2 border-t border-border py-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
       <p class="tabular-nums">
-        {siteConfig.name} · v{siteConfig.latestVerifiedVersion} ({siteConfig.packageId})
+        {latestVersion
+          ? `${siteConfig.name} · v${latestVersion} (${siteConfig.packageId})`
+          : `${siteConfig.name} (${siteConfig.packageId})`}
       </p>
       <p>{dict.footer.stageLabel}</p>
     </div>

@@ -1,21 +1,50 @@
 {
   "schemaVersion": 1,
   "repository": "Rimus0cod/telegram-personal-hub",
-  "fetchedAt": "2026-12-18T16:40:20.274Z",
+  "fetchedAt": "2026-12-21T14:58:52.506Z",
   "maxAgeHours": 168,
   "latest": {
-    "version": "1.3.4",
-    "tagName": "v1.3.4",
-    "name": "Personal Hub v1.3.4",
-    "publishedAt": "2026-12-18T14:46:44Z",
-    "releaseUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.4",
-    "releaseNotes": "**Full Changelog**: https://github.com/Rimus0cod/telegram-personal-hub/commits/v1.3.4",
+    "version": "1.3.10",
+    "tagName": "v1.3.10",
+    "name": "Personal Hub v1.3.10",
+    "publishedAt": "2026-12-21T01:52:14Z",
+    "releaseUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.10",
+    "releaseNotes": "",
     "apk": {
-      "name": "Personal-Hub-v1.3.4.apk",
-      "sizeBytes": 3563217,
-      "downloadUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.4/Personal-Hub-v1.3.4.apk",
-      "sha256": "0d7b02cbfd29f9bb5452d12ad2b8c842d7e94a484a674cbd4c5867d6f00284d5"
+      "name": "app-personal.apk",
+      "sizeBytes": 3508188,
+      "downloadUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.10/app-personal.apk",
+      "sha256": "c9addae287c8301f32f79bf15363340b882dbd3a858cdc1b5de6171863757085"
     }
   },
-  "previous": []
+  "previous": [
+    {
+      "version": "1.3.5",
+      "tagName": "v1.3.5",
+      "name": "Personal Hub v1.3.5",
+      "publishedAt": "2026-12-20T22:16:11Z",
+      "releaseUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.5",
+      "releaseNotes": "**Full Changelog**: https://github.com/Rimus0cod/telegram-personal-hub/compare/v1.3.4...v1.3.5",
+      "apk": {
+        "name": "app-personal.apk",
+        "sizeBytes": 3494074,
+        "downloadUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.5/app-personal.apk",
+        "sha256": "e619651ffe88ab9b4c574cc416c870432bc82a4741c229e6e87412b5cf53e14e"
+      }
+    },
+    {
+      "version": "1.3.4",
+      "tagName": "v1.3.4",
+      "name": "Personal Hub v1.3.4",
+      "publishedAt": "2026-12-18T14:46:44Z",
+      "releaseUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.4",
+      "releaseNotes": "**Full Changelog**: https://github.com/Rimus0cod/telegram-personal-hub/commits/v1.3.4",
+      "apk": {
+        "name": "Personal-Hub-v1.3.4.apk",
+        "sizeBytes": 3563217,
+        "downloadUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.4/Personal-Hub-v1.3.4.apk",
+        "sha256": "0d7b02cbfd29f9bb5452d12ad2b8c842d7e94a484a674cbd4c5867d6f00284d5"
+      }
+    }
+  ]
 }

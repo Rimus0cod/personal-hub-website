@@ -361,7 +361,7 @@ export const en: Dictionary = {
         step: '01',
         title: 'Download the APK',
         description:
-          'Use the button above to download app-personal.apk or the verified Personal-Hub-v1.3.4.apk release.',
+          'Use the button above to download the latest verified stable APK release from GitHub Releases.',
       },
       {
         step: '02',

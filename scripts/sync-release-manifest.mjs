@@ -164,6 +164,25 @@ async function main() {
     }
 
     const manifest = normalizeReleases(data);
+    if (existsSync(manifestPath)) {
+      try {
+        const existing = JSON.parse(readFileSync(manifestPath, 'utf8'));
+        const existingFetchedMs = Date.parse(existing?.fetchedAt);
+        const ageMs = Number.isFinite(existingFetchedMs) ? Date.now() - existingFetchedMs : Infinity;
+        const sameReleases =
+          JSON.stringify({ latest: existing?.latest ?? null, previous: existing?.previous ?? [] }) ===
+          JSON.stringify({ latest: manifest.latest, previous: manifest.previous });
+        if (sameReleases && ageMs < 24 * 3600_000) {
+          console.log(
+            `Release manifest already up to date (latest=${manifest.latest?.tagName ?? 'none'}, previous=${manifest.previous.length})`,
+          );
+          return;
+        }
+      } catch {
+        // Rewrite invalid existing manifest below.
+      }
+    }
+
     mkdirSync(dirname(manifestPath), { recursive: true });
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
     console.log(

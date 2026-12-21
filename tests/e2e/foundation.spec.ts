@@ -1,5 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+interface ManifestFixture {
+  latest: {
+    version: string;
+    tagName: string;
+    apk: {
+      name: string;
+      downloadUrl: string;
+      sha256: string | null;
+    };
+  } | null;
+  previous: Array<{
+    version: string;
+    tagName: string;
+  }>;
+}
+
+const releaseManifest = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'src/data/release-manifest.json'), 'utf8'),
+) as ManifestFixture;
 
 const NAV_VIEWPORTS = [320, 360, 390, 430, 767, 768, 820, 912, 1023, 1024, 1440] as const;
 const ALL_LOCALIZED_ROUTES = [
@@ -100,14 +122,17 @@ test.describe('Personal Hub Website 1.0.2 Landing & Motion', () => {
     const downloadSection = page.locator('#download');
     await downloadSection.scrollIntoViewIfNeeded();
 
-    await expect(downloadSection).toContainText('v1.3.4');
-    await expect(downloadSection).toContainText('Personal-Hub-v1.3.4.apk');
-    await expect(downloadSection).toContainText(
-      '0d7b02cbfd29f9bb5452d12ad2b8c842d7e94a484a674cbd4c5867d6f00284d5',
-    );
-    const apkLink = downloadSection.locator(
-      'a[href="https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.4/Personal-Hub-v1.3.4.apk"]',
-    );
+    const latest = releaseManifest.latest;
+    expect(latest, 'release-manifest.json must contain a verified latest release').not.toBeNull();
+    if (!latest) return;
+
+    await expect(downloadSection).toContainText(latest.tagName);
+    await expect(downloadSection).toContainText(latest.apk.name);
+    if (latest.apk.sha256) {
+      await expect(downloadSection).toContainText(latest.apk.sha256);
+    }
+    await expect(page.locator('footer')).toContainText(`v${latest.version}`);
+    const apkLink = downloadSection.locator(`a[href="${latest.apk.downloadUrl}"]`);
     await expect(apkLink).toBeVisible();
     await expect(apkLink).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(apkLink).toHaveAttribute('data-analytics-event', 'android_download_click');
@@ -422,9 +447,17 @@ test.describe('Personal Hub Website 1.0.2 Landing & Motion', () => {
     }
 
     await page.goto('/changelog/');
-    await expect(page.locator('main')).toContainText(
-      '0d7b02cbfd29f9bb5452d12ad2b8c842d7e94a484a674cbd4c5867d6f00284d5',
-    );
+    const changelogReleases = [
+      ...(releaseManifest.latest ? [releaseManifest.latest] : []),
+      ...releaseManifest.previous,
+    ];
+    expect(changelogReleases.length).toBeGreaterThan(0);
+    for (const rel of changelogReleases) {
+      await expect(page.locator('main')).toContainText(rel.tagName);
+    }
+    if (releaseManifest.latest?.apk.sha256) {
+      await expect(page.locator('main')).toContainText(releaseManifest.latest.apk.sha256);
+    }
   });
 
   for (const width of NAV_VIEWPORTS) {

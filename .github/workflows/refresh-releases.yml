@@ -4,7 +4,7 @@ on:
   repository_dispatch:
     types: [android-release-published]
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,10 +29,12 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
-      - run: npm run sync:releases
       - run: npm run typecheck
       - run: npm run test
-      - run: npm run build
+      - name: Sync releases and build site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build
 
       - name: Trigger Cloudflare Workers Build Hook (if configured)
         env:
