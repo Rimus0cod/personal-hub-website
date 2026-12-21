@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
 import {
   Activity,
@@ -46,6 +46,22 @@ export default function MediaShowcase({
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const baseId = useId();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const lastIndex = tabs.length - 1;
+    let nextIndex: number | null = null;
+
+    if (event.key === 'ArrowRight') nextIndex = index === lastIndex ? 0 : index + 1;
+    else if (event.key === 'ArrowLeft') nextIndex = index === 0 ? lastIndex : index - 1;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = lastIndex;
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActiveIndex(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   const activeTab = tabs[activeIndex] ?? tabs[0];
   const activeAsset = assets[activeIndex] ?? assets[0];
@@ -63,12 +79,17 @@ export default function MediaShowcase({
             return (
               <button
                 key={tab.id}
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
                 id={`${baseId}-tab-${tab.id}`}
                 type="button"
                 role="tab"
+                tabIndex={selected ? 0 : -1}
                 aria-selected={selected}
                 aria-controls={`${baseId}-panel-${tab.id}`}
                 onClick={() => setActiveIndex(index)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={`min-h-[44px] rounded-lg px-2 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   selected
                     ? 'bg-accent text-[#080D16]'

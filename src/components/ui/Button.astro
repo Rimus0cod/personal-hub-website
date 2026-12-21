@@ -9,6 +9,7 @@ interface Props {
   class?: string;
   ariaLabel?: string;
   analyticsEvent?: string;
+  [key: string]: unknown;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   class: className = '',
   ariaLabel,
   analyticsEvent,
+  ...rest
 } = Astro.props;
 
 const baseClasses =
@@ -48,6 +50,7 @@ const classes = [baseClasses, variantClasses[variant], sizeClasses[size], disabl
 {
   href && !disabled ? (
     <a
+      {...rest}
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
@@ -59,6 +62,7 @@ const classes = [baseClasses, variantClasses[variant], sizeClasses[size], disabl
     </a>
   ) : (
     <button
+      {...rest}
       type={type}
       disabled={disabled}
       aria-disabled={disabled ? 'true' : undefined}

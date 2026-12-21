@@ -35,9 +35,9 @@ const latest = releaseState.latest;
         <div class="flex flex-col gap-2.5 pt-0.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           {
             latest ? (
-              <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click">
+              <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click" data-release-hero-cta>
                 <Download size={18} aria-hidden="true" />
-                <span>{`${dict.hero.androidCtaReady} (${latest.tagName})`}</span>
+                <span data-release-cta-label data-release-cta-base={dict.hero.androidCtaReady}>{`${dict.hero.androidCtaReady} (${latest.tagName})`}</span>
               </Button>
             ) : (
               <Button variant="primary" size="lg" disabled>
@@ -88,7 +88,7 @@ const latest = releaseState.latest;
             {latest ? (
               <span class="tabular-nums">
                 {dict.hero.metaVersionLabel}:{' '}
-                <strong class="font-medium text-text-primary">{latest.tagName}</strong>
+                <strong class="font-medium text-text-primary" data-release-hero-tag>{latest.tagName}</strong>
               </span>
             ) : (
               <span>{dict.hero.metaUnavailableLabel}</span>

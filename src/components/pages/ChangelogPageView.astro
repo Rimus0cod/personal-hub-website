@@ -33,7 +33,19 @@ const allReleases = [
 <Section spacing="default">
   <Container>
     {allReleases.length > 0 ? (
-      <div class="space-y-6">
+      <div
+        class="space-y-6"
+        data-release-changelog
+        data-release-count={allReleases.length}
+        data-label-asset={dict.download.androidCard.assetLabel}
+        data-label-size={dict.download.androidCard.sizeLabel}
+        data-label-sha256={dict.download.androidCard.sha256Label}
+        data-label-sha256-pending={dict.download.androidCard.sha256Pending}
+        data-label-no-notes={dict.download.androidCard.noNotesLabel}
+        data-label-cta={dict.download.androidCard.ctaReady}
+        data-label-release-page={dict.download.androidCard.releasePageLabel}
+        data-label-latest={copy.latestBadge}
+      >
         {allReleases.map((rel, index) => (
           <Card elevated={index === 0} class="min-w-0 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">

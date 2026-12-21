@@ -38,9 +38,9 @@ const latest = releaseState.latest;
           <div class="flex flex-col justify-center gap-3 pt-2 sm:flex-row sm:flex-wrap">
             {
               latest ? (
-                <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click">
+                <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click" data-release-final-cta>
                   <Download size={18} aria-hidden="true" />
-                  <span>{`${dict.hero.androidCtaReady} (${latest.tagName})`}</span>
+                  <span data-release-cta-label data-release-cta-base={dict.hero.androidCtaReady}>{`${dict.hero.androidCtaReady} (${latest.tagName})`}</span>
                 </Button>
               ) : (
                 <Button variant="primary" size="lg" disabled>

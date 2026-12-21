@@ -49,12 +49,12 @@ const androidCard = dict.download.androidCard;
 
     <div class="grid gap-6 md:grid-cols-2">
       <MotionReveal>
-        <Card elevated class="flex h-full flex-col justify-between gap-6">
+        <Card elevated class="flex h-full flex-col justify-between gap-6" data-release-download>
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <Badge tone="accent">{androidCard.badge}</Badge>
               {latest && (
-                <span class="font-mono text-xs font-semibold text-success">
+                <span class="font-mono text-xs font-semibold text-success" data-release-tag>
                   {latest.tagName}
                 </span>
               )}
@@ -82,25 +82,25 @@ const androidCard = dict.download.androidCard;
                 <dl class="grid grid-cols-2 gap-3 text-xs tabular-nums">
                   <div class="min-w-0">
                     <dt class="text-text-muted">{androidCard.versionLabel}</dt>
-                    <dd class="mt-0.5 font-mono font-semibold text-text-primary">
+                    <dd class="mt-0.5 font-mono font-semibold text-text-primary" data-release-version>
                       v{latest.version}
                     </dd>
                   </div>
                   <div class="min-w-0">
                     <dt class="text-text-muted">{androidCard.dateLabel}</dt>
-                    <dd class="mt-0.5 font-medium text-text-primary">
+                    <dd class="mt-0.5 font-medium text-text-primary" data-release-date>
                       {formatReleaseDate(latest.publishedAt, locale)}
                     </dd>
                   </div>
                   <div class="min-w-0">
                     <dt class="text-text-muted">{androidCard.sizeLabel}</dt>
-                    <dd class="mt-0.5 font-medium text-text-primary">
+                    <dd class="mt-0.5 font-medium text-text-primary" data-release-size>
                       {formatApkSize(latest.apk.sizeBytes, locale)}
                     </dd>
                   </div>
                   <div class="min-w-0">
                     <dt class="text-text-muted">{androidCard.assetLabel}</dt>
-                    <dd class="mt-0.5 truncate font-mono text-text-primary" title={latest.apk.name}>
+                    <dd class="mt-0.5 truncate font-mono text-text-primary" title={latest.apk.name} data-release-asset>
                       {latest.apk.name}
                     </dd>
                   </div>
@@ -109,7 +109,7 @@ const androidCard = dict.download.androidCard;
                 <div class="min-w-0 border-t border-border/80 pt-3 text-xs">
                   <p class="text-text-muted">{androidCard.sha256Label}</p>
                   {latest.apk.sha256 ? (
-                    <code class="mt-1 block break-all rounded bg-surface px-2 py-1.5 font-mono text-[11px] text-accent">
+                    <code class="mt-1 block break-all rounded bg-surface px-2 py-1.5 font-mono text-[11px] text-accent" data-release-sha256>
                       {latest.apk.sha256}
                     </code>
                   ) : (
@@ -119,7 +119,11 @@ const androidCard = dict.download.androidCard;
 
                 <div class="min-w-0 border-t border-border/80 pt-3 text-xs">
                   <p class="text-text-muted">{androidCard.notesLabel}</p>
-                  <p class="mt-1 [overflow-wrap:anywhere] leading-relaxed text-text-secondary">
+                  <p
+                    class="mt-1 [overflow-wrap:anywhere] leading-relaxed text-text-secondary"
+                    data-release-notes
+                    data-release-notes-fallback={androidCard.noNotesLabel}
+                  >
                     {latest.releaseNotes || androidCard.noNotesLabel}
                   </p>
                 </div>
@@ -148,9 +152,9 @@ const androidCard = dict.download.androidCard;
 
           <div class="space-y-3 border-t border-border pt-5">
             {latest ? (
-              <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click" class="w-full">
+              <Button href={latest.apk.downloadUrl} variant="primary" size="lg" external analyticsEvent="android_download_click" class="w-full" data-release-download-btn>
                 <Download size={18} aria-hidden="true" />
-                <span>{`${androidCard.ctaReady} (${latest.tagName})`}</span>
+                <span data-release-cta-label data-release-cta-base={androidCard.ctaReady}>{`${androidCard.ctaReady} (${latest.tagName})`}</span>
               </Button>
             ) : (
               <Button variant="primary" size="lg" disabled class="w-full">
@@ -166,6 +170,7 @@ const androidCard = dict.download.androidCard;
                   href={latest.releaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-release-page-link
                   class="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover"
                 >
                   <span>{androidCard.releasePageLabel}</span>
@@ -191,7 +196,7 @@ const androidCard = dict.download.androidCard;
                 <p class="mb-2 text-xs font-semibold text-text-muted">
                   {androidCard.previousTitle}
                 </p>
-                <ul class="space-y-1.5 text-xs">
+                <ul class="space-y-1.5 text-xs" data-release-previous-list>
                   {releaseState.previous.slice(0, 3).map((prev) => (
                     <li class="flex items-center justify-between gap-2">
                       <a

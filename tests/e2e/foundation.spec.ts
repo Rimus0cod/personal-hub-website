@@ -152,6 +152,70 @@ test.describe('Personal Hub Website 1.0.2 Landing & Motion', () => {
     expect(githubApiRequests).toEqual([]);
   });
 
+  test('hydrates newer releases in real time from /api/releases.json without rebuild', async ({
+    page,
+  }) => {
+    const livePayload = {
+      schemaVersion: 1,
+      repository: 'Rimus0cod/telegram-personal-hub',
+      fetchedAt: new Date().toISOString(),
+      maxAgeHours: 168,
+      latest: {
+        version: '9.9.9',
+        tagName: 'v9.9.9',
+        name: 'Personal Hub v9.9.9',
+        publishedAt: '2026-12-22T00:00:00Z',
+        releaseUrl: 'https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v9.9.9',
+        releaseNotes: 'Live edge update verification release',
+        apk: {
+          name: 'app-personal.apk',
+          sizeBytes: 3600000,
+          downloadUrl:
+            'https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v9.9.9/app-personal.apk',
+          sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        },
+      },
+      previous: [
+        {
+          version: '1.3.13',
+          tagName: 'v1.3.13',
+          name: 'Personal Hub v1.3.13',
+          publishedAt: '2026-12-21T16:13:07Z',
+          releaseUrl: 'https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.13',
+          releaseNotes: 'Previous release',
+          apk: {
+            name: 'app-personal.apk',
+            sizeBytes: 3517263,
+            downloadUrl:
+              'https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.13/app-personal.apk',
+            sha256: 'eb0da78080fd5109bb0d6c4db2dfcbf6ec72ce4e0a4d1cfd39f31a7bc169a318',
+          },
+        },
+      ],
+    };
+
+    await page.route('**/api/releases.json', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(livePayload),
+      });
+    });
+
+    await page.goto('/');
+    await expect(page.locator('#overview [data-release-hero-tag]')).toHaveText('v9.9.9');
+    await expect(page.locator('#download [data-release-version]')).toHaveText('v9.9.9');
+    await expect(page.locator('#download [data-release-sha256]')).toContainText(
+      'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    );
+    await expect(page.locator('footer [data-release-footer]')).toContainText('v9.9.9');
+
+    await page.goto('/changelog/');
+    await expect(page.locator('main')).toContainText('v9.9.9');
+    await expect(page.locator('main')).toContainText('v1.3.13');
+    await expect(page.locator('main')).toContainText('Live edge update verification release');
+  });
+
   test('keeps mobile menu scrollable and language switcher reachable in landscape phone viewport', async ({
     page,
   }) => {
@@ -212,7 +276,7 @@ test.describe('Personal Hub Website 1.0.2 Landing & Motion', () => {
     expect(videoRes.status()).toBe(200);
   });
 
-  test('switches showcase tabs cleanly', async ({ page }) => {
+  test('switches showcase tabs cleanly with pointer and keyboard (WAI-ARIA APG)', async ({ page }) => {
     await page.goto('/');
     const workoutsSection = page.locator('#workouts');
     await workoutsSection.scrollIntoViewIfNeeded();
@@ -220,10 +284,29 @@ test.describe('Personal Hub Website 1.0.2 Landing & Motion', () => {
     const tabs = workoutsSection.locator('[role="tab"]');
     await expect(tabs).toHaveCount(3);
     await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(0)).toHaveAttribute('tabindex', '0');
+    await expect(tabs.nth(1)).toHaveAttribute('tabindex', '-1');
 
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
     await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'false');
+
+    await tabs.nth(1).press('ArrowRight');
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(2)).toBeFocused();
+
+    await tabs.nth(2).press('ArrowRight');
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(0)).toBeFocused();
+
+    await tabs.nth(0).press('End');
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(2)).toBeFocused();
+
+    await tabs.nth(2).press('Home');
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(0)).toBeFocused();
+
     await expect(workoutsSection.locator('[role="tabpanel"]')).toBeVisible();
   });
 

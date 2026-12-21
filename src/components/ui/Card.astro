@@ -2,12 +2,14 @@
 interface Props {
   elevated?: boolean;
   class?: string;
+  [key: string]: unknown;
 }
 
-const { elevated = false, class: className = '' } = Astro.props;
+const { elevated = false, class: className = '', ...rest } = Astro.props;
 ---
 
 <div
+  {...rest}
   class:list={[
     'rounded-2xl border border-border p-6 sm:p-7',
     elevated ? 'bg-surface-elevated' : 'bg-surface',

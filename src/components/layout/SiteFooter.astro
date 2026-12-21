@@ -137,7 +137,13 @@ const latestVersion = getAndroidReleaseResolution().latest?.version ?? null;
     </div>
 
     <div class="flex flex-col gap-2 border-t border-border py-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
-      <p class="tabular-nums">
+      <p
+        class="tabular-nums"
+        data-release-footer
+        data-release-version-current={latestVersion ?? ''}
+        data-site-name={siteConfig.name}
+        data-package-id={siteConfig.packageId}
+      >
         {latestVersion
           ? `${siteConfig.name} · v${latestVersion} (${siteConfig.packageId})`
           : `${siteConfig.name} (${siteConfig.packageId})`}
