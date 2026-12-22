@@ -1,23 +1,37 @@
 {
   "schemaVersion": 1,
   "repository": "Rimus0cod/telegram-personal-hub",
-  "fetchedAt": "2026-12-21T22:10:51.678Z",
+  "fetchedAt": "2026-12-22T17:54:45.362Z",
   "maxAgeHours": 168,
   "latest": {
-    "version": "1.3.13",
-    "tagName": "v1.3.13",
-    "name": "Personal Hub v1.3.13",
-    "publishedAt": "2026-12-21T16:13:07Z",
-    "releaseUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.13",
-    "releaseNotes": "**Full Changelog**: https://github.com/Rimus0cod/telegram-personal-hub/compare/v1.3.10...v1.3.13",
+    "version": "1.3.18",
+    "tagName": "v1.3.18",
+    "name": "v Personal Hub v1.3.18",
+    "publishedAt": "2026-12-22T16:49:19Z",
+    "releaseUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.18",
+    "releaseNotes": "## Personal Hub v1.3.18 (build 24)\r\n\r\n### Ускорение голосового ввода\r\n- Увеличен TTL кэша каталога продуктов и добавлены single-flight блокировка + фоновый прогрев при открытии голосового ввода (`GET /voice-options` и параллельно с запросом к Gemini).\r\n- В `voice_gemini` включено переиспользование HTTP-клиента (keep-alive) и снижен `maxOutputTokens` до `512` (модель `gemini-3.1-flash-lite`, `thinkingLevel: MINIMAL`).\r\n- Добавлено логирование таймингов `voice_parse` без транскриптов и секретов.\r\n\r\n### Интерфейс и навигация\r\n- Добавлен кастомный выпадающий список (`CustomSelect`) в стиле приложения вместо системных Android-диалогов для выбора приёма пищи, активности и цели.\r\n- Добавлена горизонтальная свайп-навигация между основными вкладками (`Сегодня → Тренировки → Питание → Прогресс → Профиль`) с защитой от конфликтов со скроллом, шторками и системным жестом «Назад».\r\n- Переключатель ИИ-распознавания голоса перенесён в Профиль.\r\n\r\n### Безопасность\r\n- Добавлены заголовки безопасности в Nginx (`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: geolocation=(), payment=()`).\r\n\r\n### APK\r\n- `versionName`: `1.3.18`, `versionCode`: `24`\r\n- `size`: `3521561` байт\r\n- `sha256`: `caf96bbe4b485d214d0117d156849163e12cf68de4c299d282b6f1e73dcbbf7d`",
     "apk": {
       "name": "app-personal.apk",
-      "sizeBytes": 3517263,
-      "downloadUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.13/app-personal.apk",
-      "sha256": "eb0da78080fd5109bb0d6c4db2dfcbf6ec72ce4e0a4d1cfd39f31a7bc169a318"
+      "sizeBytes": 3521561,
+      "downloadUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.18/app-personal.apk",
+      "sha256": "caf96bbe4b485d214d0117d156849163e12cf68de4c299d282b6f1e73dcbbf7d"
     }
   },
   "previous": [
+    {
+      "version": "1.3.13",
+      "tagName": "v1.3.13",
+      "name": "Personal Hub v1.3.13",
+      "publishedAt": "2026-12-21T16:13:07Z",
+      "releaseUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/tag/v1.3.13",
+      "releaseNotes": "**Full Changelog**: https://github.com/Rimus0cod/telegram-personal-hub/compare/v1.3.10...v1.3.13",
+      "apk": {
+        "name": "app-personal.apk",
+        "sizeBytes": 3517263,
+        "downloadUrl": "https://github.com/Rimus0cod/telegram-personal-hub/releases/download/v1.3.13/app-personal.apk",
+        "sha256": "eb0da78080fd5109bb0d6c4db2dfcbf6ec72ce4e0a4d1cfd39f31a7bc169a318"
+      }
+    },
     {
       "version": "1.3.10",
       "tagName": "v1.3.10",
